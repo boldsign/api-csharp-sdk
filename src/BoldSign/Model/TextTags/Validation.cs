@@ -37,6 +37,11 @@ namespace BoldSign.Api.Model
         /// Represents none.
         /// </summary>
         None,
+
+        /// <summary>
+        /// Custom format, set with the text tag's custom format settings.
+        /// </summary>
+        CustomFormat,
     }
 
     /// <summary>

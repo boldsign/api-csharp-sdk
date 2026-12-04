@@ -17,6 +17,7 @@ namespace BoldSign.Api.Model.EditDocument
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.Runtime.Serialization;
+    using BoldSign.Api.Model.TextBoxOptions;
     using BoldSign.Model;
 
     /// <summary>
@@ -288,5 +289,30 @@ namespace BoldSign.Api.Model.EditDocument
         /// </summary>
         [DataMember(Name = "isMasked", EmitDefaultValue = false)]
         public bool? IsMasked { get; set; }
+
+        /// <summary>
+        /// Gets or sets the number format settings.
+        /// </summary>
+        [DataMember(Name = "numberFormatSettings", EmitDefaultValue = false)]
+        public NumberFormatSettings NumberFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets the currency format settings.
+        /// </summary>
+        [DataMember(Name = "currencyFormatSettings", EmitDefaultValue = false)]
+        public CurrencyFormatSettings CurrencyFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets the custom format settings.
+        /// </summary>
+        [DataMember(Name = "customFormatSettings", EmitDefaultValue = false)]
+        public CustomFormatSettings CustomFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets how a formula field formats its result, as one of the
+        /// <see cref="Api.Model.TextBoxOptions.FormulaFormatType"/> values. Leave it null to keep the stored value.
+        /// </summary>
+        [DataMember(Name = "formulaFormatType", EmitDefaultValue = false)]
+        public string FormulaFormatType { get; set; }
     }
 }

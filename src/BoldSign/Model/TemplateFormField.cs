@@ -10,6 +10,7 @@ namespace BoldSign.Api.Model
     using System.Linq;
     using System.Runtime.Serialization;
     using System.Text;
+    using BoldSign.Api.Model.TextBoxOptions;
     using BoldSign.Api.Resources;
     using BoldSign.Model;
 
@@ -357,6 +358,31 @@ namespace BoldSign.Api.Model
         /// </summary>
         [DataMember(Name = "formulaFieldSettings", EmitDefaultValue = false)]
         public FormulaFieldSettings FormulaFieldSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets the number format settings.
+        /// </summary>
+        [DataMember(Name = "numberFormatSettings", EmitDefaultValue = false)]
+        public NumberFormatSettings NumberFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets the currency format settings.
+        /// </summary>
+        [DataMember(Name = "currencyFormatSettings", EmitDefaultValue = false)]
+        public CurrencyFormatSettings CurrencyFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets the custom format settings.
+        /// </summary>
+        [DataMember(Name = "customFormatSettings", EmitDefaultValue = false)]
+        public CustomFormatSettings CustomFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets how a formula field formats its result, as one of the
+        /// <see cref="TextBoxOptions.FormulaFormatType"/> values.
+        /// </summary>
+        [DataMember(Name = "formulaFormatType", EmitDefaultValue = false)]
+        public string FormulaFormatType { get; set; }
 
         /// <summary>
         /// Gets or sets the resize option.

@@ -19,6 +19,7 @@ namespace BoldSign.Model
     using System.Text.RegularExpressions;
     using BoldSign.Api.Model;
     using BoldSign.Api.Resources;
+    using BoldSign.Api.Model.TextBoxOptions;
     using Newtonsoft.Json;
 
     /// <summary>
@@ -452,6 +453,31 @@ namespace BoldSign.Model
         /// </summary>
         [DataMember(Name = "isDefaultValueRequired", EmitDefaultValue = true)]
         public bool? IsDefaultValueRequired { get; set; }
+
+        /// <summary>
+        /// Gets or sets the number format settings.
+        /// </summary>
+        [DataMember(Name = "numberFormatSettings", EmitDefaultValue = true)]
+        public NumberFormatSettings NumberFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets the currency format settings.
+        /// </summary>
+        [DataMember(Name = "currencyFormatSettings", EmitDefaultValue = true)]
+        public CurrencyFormatSettings CurrencyFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets the custom format settings.
+        /// </summary>
+        [DataMember(Name = "customFormatSettings", EmitDefaultValue = true)]
+        public CustomFormatSettings CustomFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets how a formula field formats its result, as one of the
+        /// <see cref="Api.Model.TextBoxOptions.FormulaFormatType"/> values. Leave it null to use the server default (None).
+        /// </summary>
+        [DataMember(Name = "formulaFormatType", EmitDefaultValue = false)]
+        public string FormulaFormatType { get; set; }
 
         /// <summary>
         ///     Returns the JSON string presentation of the object
