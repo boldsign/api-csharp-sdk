@@ -52,5 +52,12 @@ namespace BoldSign.Model
         /// Enum CustomRegex for value: CustomRegex
         /// </summary>
         [EnumMember(Value = "CustomRegex")]
-        CustomRegex = 5    }
+        CustomRegex = 5,
+
+        /// <summary>
+        /// Enum CustomFormat for value: CustomFormat. Set the format with customFormatSettings.
+        /// </summary>
+        [EnumMember(Value = "CustomFormat")]
+        CustomFormat = 6,
+    }
 }
