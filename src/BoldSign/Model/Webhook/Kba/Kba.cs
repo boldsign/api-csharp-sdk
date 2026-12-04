@@ -14,6 +14,7 @@
 
 namespace BoldSign.Api.Model.Webhook.Kba
 {
+    using System.Collections.Generic;
     using System.Runtime.Serialization;
     using Newtonsoft.Json;
 
@@ -42,6 +43,13 @@ namespace BoldSign.Api.Model.Webhook.Kba
         [DataMember(Name = "nameMatcher", EmitDefaultValue = false)]
         [JsonProperty("nameMatcher")]
         public string NameMatcher { get; set; }
+
+        /// <summary>
+        /// Gets or sets the personal details a KBA signer must enter. The address and ZIP code are always included.
+        /// </summary>
+        [DataMember(Name = "requiredPersonalDetails", EmitDefaultValue = false)]
+        [JsonProperty("requiredPersonalDetails")]
+        public List<string> RequiredPersonalDetails { get; set; }
 
         /// <summary>
         /// Gets or sets the status.

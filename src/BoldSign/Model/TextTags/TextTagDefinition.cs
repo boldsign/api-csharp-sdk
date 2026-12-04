@@ -18,6 +18,7 @@ namespace BoldSign.Api.Model
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.Runtime.Serialization;
+    using BoldSign.Api.Model.TextBoxOptions;
     using BoldSign.Model;
     using Newtonsoft.Json;
 
@@ -272,6 +273,31 @@ namespace BoldSign.Api.Model
         /// </summary>
         [DataMember(Name = "isMasked", EmitDefaultValue = false)]
         public bool? IsMasked { get; set; }
+
+        /// <summary>
+        /// Gets or sets the number format settings.
+        /// </summary>
+        [DataMember(Name = "numberFormatSettings", EmitDefaultValue = true)]
+        public NumberFormatSettings NumberFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets the currency format settings.
+        /// </summary>
+        [DataMember(Name = "currencyFormatSettings", EmitDefaultValue = true)]
+        public CurrencyFormatSettings CurrencyFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets the custom format settings.
+        /// </summary>
+        [DataMember(Name = "customFormatSettings", EmitDefaultValue = true)]
+        public CustomFormatSettings CustomFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets how a formula field formats its result, as one of the
+        /// <see cref="TextBoxOptions.FormulaFormatType"/> values. Leave it null to use the server default (None).
+        /// </summary>
+        [DataMember(Name = "formulaFormatType", EmitDefaultValue = false)]
+        public string FormulaFormatType { get; set; }
 
         /// <summary>
         /// Gets or sets the conditional rules value, this property helps to frame rules.
