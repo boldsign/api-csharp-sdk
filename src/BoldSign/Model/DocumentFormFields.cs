@@ -23,6 +23,7 @@ namespace BoldSign.Model
     using Newtonsoft.Json.Converters;
     using System.ComponentModel.DataAnnotations;
     using BoldSign.Api.Model;
+    using BoldSign.Api.Model.TextBoxOptions;
 
     /// <summary>
     /// The document form fields properties include, font, font color, font size and so on.
@@ -339,6 +340,31 @@ namespace BoldSign.Model
         /// </summary>
         [DataMember(Name = "formulaFieldSettings", EmitDefaultValue = false)]
         public FormulaFieldSettings FormulaFieldSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets the number format settings.
+        /// </summary>
+        [DataMember(Name = "numberFormatSettings", EmitDefaultValue = false)]
+        public NumberFormatSettings NumberFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets the currency format settings.
+        /// </summary>
+        [DataMember(Name = "currencyFormatSettings", EmitDefaultValue = false)]
+        public CurrencyFormatSettings CurrencyFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets the custom format settings.
+        /// </summary>
+        [DataMember(Name = "customFormatSettings", EmitDefaultValue = false)]
+        public CustomFormatSettings CustomFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets how a formula field formats its result, as one of the
+        /// <see cref="Api.Model.TextBoxOptions.FormulaFormatType"/> values.
+        /// </summary>
+        [DataMember(Name = "formulaFormatType", EmitDefaultValue = false)]
+        public string FormulaFormatType { get; set; }
 
         /// <summary>
         /// Gets or sets the resize option.

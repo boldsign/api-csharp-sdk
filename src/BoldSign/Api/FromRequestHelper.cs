@@ -643,7 +643,15 @@ namespace BoldSign.Api
 
                 var propertyType = Nullable.GetUnderlyingType(prop.PropertyType) ?? prop.PropertyType;
 
-                if (value is Enum)
+                if (value is IEnumerable<int> intItems)
+                {
+                    var i = 0;
+                    foreach (var item in intItems)
+                    {
+                        localVarFormParams.Add($"{name}[{i++}]", item.ToString(CultureInfo.InvariantCulture));
+                    }
+                }
+                else if (value is Enum)
                 {
                     var enumValues = Enum.GetValues(propertyType);
 
