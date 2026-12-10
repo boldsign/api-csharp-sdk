@@ -14,6 +14,7 @@ namespace BoldSign.Model
     using System.Runtime.Serialization;
     using Newtonsoft.Json;
     using BoldSign.Api.Model;
+    using BoldSign.Api.Model.TextBoxOptions;
 
     /// <summary>
     /// The document form fields properties include, font, font color, font size and so on.
@@ -286,6 +287,31 @@ namespace BoldSign.Model
         /// </summary>
         [DataMember(Name = "characterSpacing", EmitDefaultValue = false)]
         public float CharacterSpacing { get; set; }
+
+        /// <summary>
+        /// Gets or sets the number format settings.
+        /// </summary>
+        [DataMember(Name = "numberFormatSettings", EmitDefaultValue = false)]
+        public NumberFormatSettings NumberFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets the currency format settings.
+        /// </summary>
+        [DataMember(Name = "currencyFormatSettings", EmitDefaultValue = false)]
+        public CurrencyFormatSettings CurrencyFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets the custom format settings. Required when the validation type is CustomFormat.
+        /// </summary>
+        [DataMember(Name = "customFormatSettings", EmitDefaultValue = false)]
+        public CustomFormatSettings CustomFormatSettings { get; set; }
+
+        /// <summary>
+        /// Gets or sets how a formula field formats its result, as one of the
+        /// <see cref="Api.Model.TextBoxOptions.FormulaFormatType"/> values. Leave it null to use the server default (None).
+        /// </summary>
+        [DataMember(Name = "formulaFormatType", EmitDefaultValue = false)]
+        public string FormulaFormatType { get; set; }
 
         /// <summary>
         /// Gets or sets the id format.
