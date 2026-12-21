@@ -233,5 +233,21 @@ namespace BoldSign.Model.Webhook
         /// </summary>
         [DataMember(Name = "groupId", EmitDefaultValue = false)]
         public string GroupId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the witnesses of this signer, in order. Null when the signer has none.
+        /// A witness is never listed as a separate signer.
+        /// </summary>
+        [DataMember(Name = "witnesses", EmitDefaultValue = false)]
+        [JsonProperty("witnesses")]
+        public List<DocumentWitnessDetails> Witnesses { get; set; }
+
+        /// <summary>
+        /// Gets or sets the settings every witness of this signer shares. Null when the signer
+        /// has no witnesses.
+        /// </summary>
+        [DataMember(Name = "witnessSettings", EmitDefaultValue = false)]
+        [JsonProperty("witnessSettings")]
+        public WitnessSettingsDetails WitnessSettings { get; set; }
     }
 }

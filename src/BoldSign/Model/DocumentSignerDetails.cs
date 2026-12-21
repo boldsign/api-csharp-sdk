@@ -325,6 +325,18 @@ namespace BoldSign.Model
         public  IEnumerable<GroupSigner> GroupSigners { get; set; }
 
         /// <summary>
+        /// Gets or sets the witnesses of the signer.
+        /// </summary>
+        [DataMember(Name = "witnesses", EmitDefaultValue = false)]
+        public List<DocumentWitnessDetails> Witnesses { get; set; }
+
+        /// <summary>
+        /// Gets or sets the settings that all the witnesses of the signer share. Set only when the signer has witnesses.
+        /// </summary>
+        [DataMember(Name = "witnessSettings", EmitDefaultValue = false)]
+        public WitnessSettingsDetails WitnessSettings { get; set; }
+
+        /// <summary>
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>

@@ -257,6 +257,18 @@ namespace BoldSign.Api.Model
         public bool? EnableQes { get; set; }
 
         /// <summary>
+        /// Gets or sets the witnesses of the role (at most two, for a recipient of type signer only).
+        /// </summary>
+        [DataMember(Name = "witnesses", EmitDefaultValue = false)]
+        public List<DocumentWitness> Witnesses { get; set; }
+
+        /// <summary>
+        /// Gets or sets the settings that all the witnesses of the role share.
+        /// </summary>
+        [DataMember(Name = "witnessSettings", EmitDefaultValue = false)]
+        public WitnessSettings WitnessSettings { get; set; }
+
+        /// <summary>
         ///     Returns the JSON string presentation of the object.
         /// </summary>
         /// <returns>JSON string presentation of the object.</returns>
