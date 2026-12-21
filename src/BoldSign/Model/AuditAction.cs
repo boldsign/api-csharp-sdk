@@ -535,5 +535,17 @@ namespace BoldSign.Model
         /// </summary>
         [EnumMember(Value = "KBARemoved")]
         KBARemoved = 86,
+
+        /// <summary>
+        /// A signer gave the name and email of a witness on the signing page.
+        /// </summary>
+        [EnumMember(Value = "WitnessAdded")]
+        WitnessAdded = 87,
+
+        /// <summary>
+        /// A witness's details were changed on the signing page, by their signer or by the witness.
+        /// </summary>
+        [EnumMember(Value = "WitnessModified")]
+        WitnessModified = 88,
     }
 }

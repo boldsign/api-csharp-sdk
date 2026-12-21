@@ -223,6 +223,18 @@ namespace BoldSign.Api.Model
         public  IEnumerable<TemplateGroupSigner> GroupSigners { get; set; }
 
         /// <summary>
+        /// Gets or sets the witnesses of the role.
+        /// </summary>
+        [DataMember(Name = "witnesses", EmitDefaultValue = false)]
+        public List<TemplateRoleWitness> Witnesses { get; set; }
+
+        /// <summary>
+        /// Gets or sets the settings that all the witnesses of the role share. Set only when the role has witnesses.
+        /// </summary>
+        [DataMember(Name = "witnessSettings", EmitDefaultValue = false)]
+        public WitnessSettingsDetails WitnessSettings { get; set; }
+
+        /// <summary>
         ///     Returns the JSON string presentation of the object.
         /// </summary>
         /// <returns>JSON string presentation of the object.</returns>

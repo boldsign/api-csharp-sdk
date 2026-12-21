@@ -124,5 +124,21 @@ namespace BoldSign.Api.Model.Webhook.Template
         /// </summary>
         [DataMember(Name = "groupId", EmitDefaultValue = false)]
         public string GroupId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the witnesses of this role, in order. Null when the role has none.
+        /// A witness is never listed as a separate role.
+        /// </summary>
+        [DataMember(Name = "witnesses", EmitDefaultValue = false)]
+        [JsonProperty("witnesses")]
+        public List<TemplateWitnessDetails> Witnesses { get; set; }
+
+        /// <summary>
+        /// Gets or sets the settings every witness of this role shares. Null when the role has
+        /// no witnesses.
+        /// </summary>
+        [DataMember(Name = "witnessSettings", EmitDefaultValue = false)]
+        [JsonProperty("witnessSettings")]
+        public WitnessSettingsDetails WitnessSettings { get; set; }
     }
 }

@@ -2729,10 +2729,11 @@ namespace BoldSign.Api
         /// <param name="redirectUrl">Gets or sets Redirect URL. (optional)</param>
         /// <param name="countryCode">Gets or sets Country Code. (optional)</param>
         /// <param name="phoneNumber">Gets or sets Phone Number. (optional)</param>
+        /// <param name="witnessEmail">Gets or sets the email of the signer&#39;s pending witness, to get that witness&#39;s link instead of the signer&#39;s. Name the signer the witness attests with signerEmail, or countryCode and phoneNumber. The link is generated only after the signer has signed. (optional)</param>
         /// <returns>EmbeddedSigningLink</returns>
-        public EmbeddedSigningLink GetEmbeddedSignLink(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default)
+        public EmbeddedSigningLink GetEmbeddedSignLink(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default, string witnessEmail = default)
         {
-            var localVarResponse = this.GetEmbeddedSignLinkWithHttpInfo(documentId, signerEmail, signLinkValidTill, redirectUrl, countryCode, phoneNumber);
+            var localVarResponse = this.GetEmbeddedSignLinkWithHttpInfo(documentId, signerEmail, signLinkValidTill, redirectUrl, countryCode, phoneNumber, witnessEmail);
 
             return localVarResponse.Data;
         }
@@ -2747,8 +2748,9 @@ namespace BoldSign.Api
         /// <param name="redirectUrl">Gets or sets Redirect URL. (optional)</param>
         /// <param name="countryCode">Gets or sets Country Code. (optional)</param>
         /// <param name="phoneNumber">Gets or sets Phone Number. (optional)</param>
+        /// <param name="witnessEmail">Gets or sets the email of the signer&#39;s pending witness, to get that witness&#39;s link instead of the signer&#39;s. Name the signer the witness attests with signerEmail, or countryCode and phoneNumber. The link is generated only after the signer has signed. (optional)</param>
         /// <returns>ApiResponse of EmbeddedSigningLink</returns>
-        public ApiResponse<EmbeddedSigningLink> GetEmbeddedSignLinkWithHttpInfo(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default)
+        public ApiResponse<EmbeddedSigningLink> GetEmbeddedSignLinkWithHttpInfo(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default, string witnessEmail = default)
         {
             // verify the required parameter 'documentId' is set
             if (documentId == null)
@@ -2806,6 +2808,11 @@ namespace BoldSign.Api
             localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "DocumentId", documentId)); // query parameter
             localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "SignerEmail", signerEmail)); // query parameter
 
+            if (!string.IsNullOrEmpty(witnessEmail))
+            {
+                localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs(string.Empty, "WitnessEmail", witnessEmail)); // query parameter
+            }
+
             if (signLinkValidTill != null)
             {
                 localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "SignLinkValidTill", signLinkValidTill)); // query parameter
@@ -2858,10 +2865,11 @@ namespace BoldSign.Api
         /// <param name="redirectUrl">Gets or sets Redirect URL. (optional)</param>
         /// <param name="countryCode">Gets or sets Country Code. (optional)</param>
         /// <param name="phoneNumber">Gets or sets Phone Number. (optional)</param>
+        /// <param name="witnessEmail">Gets or sets the email of the signer&#39;s pending witness, to get that witness&#39;s link instead of the signer&#39;s. Name the signer the witness attests with signerEmail, or countryCode and phoneNumber. The link is generated only after the signer has signed. (optional)</param>
         /// <returns>Task of EmbeddedSigningLink</returns>
-        public async Task<EmbeddedSigningLink> GetEmbeddedSignLinkAsync(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default)
+        public async Task<EmbeddedSigningLink> GetEmbeddedSignLinkAsync(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default, string witnessEmail = default)
         {
-            var localVarResponse = await this.GetEmbeddedSignLinkAsyncWithHttpInfo(documentId, signerEmail, signLinkValidTill, redirectUrl, countryCode, phoneNumber);
+            var localVarResponse = await this.GetEmbeddedSignLinkAsyncWithHttpInfo(documentId, signerEmail, signLinkValidTill, redirectUrl, countryCode, phoneNumber, witnessEmail);
 
             return localVarResponse.Data;
         }
@@ -2876,8 +2884,9 @@ namespace BoldSign.Api
         /// <param name="redirectUrl">Gets or sets Redirect URL. (optional)</param>
         /// <param name="countryCode">Gets or sets Country Code. (optional)</param>
         /// <param name="phoneNumber">Gets or sets Phone Number. (optional)</param>
+        /// <param name="witnessEmail">Gets or sets the email of the signer&#39;s pending witness, to get that witness&#39;s link instead of the signer&#39;s. Name the signer the witness attests with signerEmail, or countryCode and phoneNumber. The link is generated only after the signer has signed. (optional)</param>
         /// <returns>Task of ApiResponse (EmbeddedSigningLink)</returns>
-        public async Task<ApiResponse<EmbeddedSigningLink>> GetEmbeddedSignLinkAsyncWithHttpInfo(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default)
+        public async Task<ApiResponse<EmbeddedSigningLink>> GetEmbeddedSignLinkAsyncWithHttpInfo(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default, string witnessEmail = default)
         {
             // verify the required parameter 'documentId' is set
             if (documentId == null)
@@ -2934,6 +2943,11 @@ namespace BoldSign.Api
 
             localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "DocumentId", documentId)); // query parameter
             localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "SignerEmail", signerEmail)); // query parameter
+
+            if (!string.IsNullOrEmpty(witnessEmail))
+            {
+                localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs(string.Empty, "WitnessEmail", witnessEmail)); // query parameter
+            }
 
             if (signLinkValidTill != null)
             {

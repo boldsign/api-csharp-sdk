@@ -193,5 +193,18 @@ namespace BoldSign.Api.Model.EditDocument
         [DataMember(Name = "authenticationSettings", EmitDefaultValue = false)]
         public AuthenticationSettings AuthenticationSettings { get; set; }
 
+        /// <summary>
+        /// Gets or sets the witnesses of the signer. A witness with a known id is updated, a witness without
+        /// one is added, and a stored witness left out is removed. Leave it out to keep the witnesses as they are.
+        /// </summary>
+        [DataMember(Name = "witnesses", EmitDefaultValue = false)]
+        public List<EditDocumentWitness> Witnesses { get; set; }
+
+        /// <summary>
+        /// Gets or sets the settings that all the witnesses of the signer share.
+        /// </summary>
+        [DataMember(Name = "witnessSettings", EmitDefaultValue = false)]
+        public EditDocumentWitnessSettings WitnessSettings { get; set; }
+
     }
 }

@@ -424,6 +424,84 @@ namespace BoldSign.Examples
         }
 
         /// <summary>
+        ///     Sends a document with two witnesses for the signer: one named by the sender, and one the signer
+        ///     names on the signing page. The witnesses share one authentication and private message.
+        /// </summary>
+        public DocumentCreated CreateDocumentWithWitnesses()
+        {
+            var documentDetails = new SendForSign
+            {
+                Title = "Sent from API SDK with witnesses",
+                Signers = new List<DocumentSigner>
+                {
+                    new DocumentSigner(
+                        signerName: "Signer Name 1",
+                        signerType: SignerType.Signer,
+                        signerEmail: "signer1@email.com",
+                        formFields: new List<FormField>
+                        {
+                            new FormField(id: "signer1_signature", type: FieldType.Signature, pageNumber: 1, bounds: new Rectangle(x: 50, y: 50, width: 200, height: 30)),
+                        })
+                    {
+                        Witnesses = new List<DocumentWitness>
+                        {
+                            new DocumentWitness
+                            {
+                                Name = "Witness Name 1",
+                                EmailAddress = "witness1@email.com",
+                                FormFields = new List<FormField>
+                                {
+                                    new FormField(id: "witness1_signature", type: FieldType.Signature, pageNumber: 1, bounds: new Rectangle(x: 50, y: 120, width: 200, height: 30)),
+                                },
+                            },
+
+                            // The signer gives this witness's name and email on the signing page.
+                            new DocumentWitness
+                            {
+                                FormFields = new List<FormField>
+                                {
+                                    new FormField(id: "witness2_signature", type: FieldType.Signature, pageNumber: 1, bounds: new Rectangle(x: 50, y: 190, width: 200, height: 30)),
+                                },
+                            },
+                        },
+                        WitnessSettings = new WitnessSettings
+                        {
+                            AuthenticationType = AuthenticationType.EmailOTP,
+                            PrivateMessage = "Please witness my signature.",
+                        },
+                    },
+                },
+                Files = new List<IDocumentFile>
+                {
+                    new DocumentFilePath
+                    {
+                        ContentType = "application/pdf",
+                        FilePath = "doc-1.pdf",
+                    },
+                },
+            };
+
+            return this.DocumentClient.SendDocument(documentDetails);
+        }
+
+        /// <summary>
+        ///     Gets the embedded sign link of a witness. The link is generated only after the signer has signed.
+        /// </summary>
+        public EmbeddedSigningLink GetEmbeddedWitnessSignLink()
+        {
+            // This is an example document id, add your own document id upon usage.
+            var documentId = "949ebf20-45a8-4a3e-91a9-68e9540e0020";
+
+            // signerEmail names the signer the witness attests; witnessEmail names the witness.
+            return this.DocumentClient.GetEmbeddedSignLink(
+                documentId: documentId,
+                signerEmail: "signer1@email.com",
+                witnessEmail: "witness1@email.com",
+                signLinkValidTill: DateTime.UtcNow.AddDays(1),
+                redirectUrl: "https://myapp.com/sign/redirect");
+        }
+
+        /// <summary>
         ///  Creates the document with resize option provided form fields.
         /// </summary>
         public DocumentCreated CreateDocumentWithResizeOption()

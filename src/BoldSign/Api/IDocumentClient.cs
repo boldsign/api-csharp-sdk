@@ -354,8 +354,9 @@ namespace BoldSign.Api
         /// <param name="redirectUrl">Gets or sets Redirect URL. (optional)</param>
         /// <param name="countryCode">Gets or sets Country Code. (optional)</param>
         /// <param name="phoneNumber">Gets or sets Phone Number. (optional)</param>
+        /// <param name="witnessEmail">Gets or sets the email of the signer&#39;s pending witness, to get that witness&#39;s link instead of the signer&#39;s. Name the signer the witness attests with signerEmail, or countryCode and phoneNumber. The link is generated only after the signer has signed. (optional)</param>
         /// <returns>EmbeddedSigningLink</returns>
-        EmbeddedSigningLink GetEmbeddedSignLink(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default);
+        EmbeddedSigningLink GetEmbeddedSignLink(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default, string witnessEmail = default);
 
         /// <summary>
         ///    Get sign link in a mail for Embedded Sign to given Email ID. The link has expiry time. This method can also be used to send a redirect URL.
@@ -369,8 +370,9 @@ namespace BoldSign.Api
         /// <param name="redirectUrl">Gets or sets Redirect URL. (optional)</param>
         /// <param name="countryCode">Gets or sets Country Code. (optional)</param>
         /// <param name="phoneNumber">Gets or sets Phone Number. (optional)</param>
+        /// <param name="witnessEmail">Gets or sets the email of the signer&#39;s pending witness, to get that witness&#39;s link instead of the signer&#39;s. Name the signer the witness attests with signerEmail, or countryCode and phoneNumber. The link is generated only after the signer has signed. (optional)</param>
         /// <returns>ApiResponse of EmbeddedSigningLink</returns>
-        ApiResponse<EmbeddedSigningLink> GetEmbeddedSignLinkWithHttpInfo(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default);
+        ApiResponse<EmbeddedSigningLink> GetEmbeddedSignLinkWithHttpInfo(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default, string witnessEmail = default);
 
         /// <summary>
         ///     Get summary of the document for the given document ID.
@@ -793,8 +795,9 @@ namespace BoldSign.Api
         /// <param name="redirectUrl">Gets or sets Redirect URL. (optional)</param>
         /// <param name="countryCode">Gets or sets Country Code. (optional)</param>
         /// <param name="phoneNumber">Gets or sets Phone Number. (optional)</param>
+        /// <param name="witnessEmail">Gets or sets the email of the signer&#39;s pending witness, to get that witness&#39;s link instead of the signer&#39;s. Name the signer the witness attests with signerEmail, or countryCode and phoneNumber. The link is generated only after the signer has signed. (optional)</param>
         /// <returns>Task of EmbeddedSigningLink</returns>
-        Task<EmbeddedSigningLink> GetEmbeddedSignLinkAsync(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default);
+        Task<EmbeddedSigningLink> GetEmbeddedSignLinkAsync(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default, string witnessEmail = default);
 
         /// <summary>
         ///     Get sign link in a mail for Embedded Sign to given Email ID. The link has expiry time. This method can also be used to send a redirect URL.
@@ -808,8 +811,9 @@ namespace BoldSign.Api
         /// <param name="redirectUrl">Gets or sets Redirect URL. (optional)</param>
         /// <param name="countryCode">Gets or sets Country Code. (optional)</param>
         /// <param name="phoneNumber">Gets or sets Phone Number. (optional)</param>
+        /// <param name="witnessEmail">Gets or sets the email of the signer&#39;s pending witness, to get that witness&#39;s link instead of the signer&#39;s. Name the signer the witness attests with signerEmail, or countryCode and phoneNumber. The link is generated only after the signer has signed. (optional)</param>
         /// <returns>Task of ApiResponse (EmbeddedSigningLink)</returns>
-        Task<ApiResponse<EmbeddedSigningLink>> GetEmbeddedSignLinkAsyncWithHttpInfo(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default);
+        Task<ApiResponse<EmbeddedSigningLink>> GetEmbeddedSignLinkAsyncWithHttpInfo(string documentId, string signerEmail = default, DateTime? signLinkValidTill = default, string redirectUrl = default, string countryCode = default, string phoneNumber = default, string witnessEmail = default);
 
         /// <summary>
         ///     Get summary of the document for the given document ID.
